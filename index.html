@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yegen İnşaat & Yapı Malzemeleri</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sari: #D4860A;
+    --sari-acik: #F0A928;
+    --koyu: #111111;
+    --yarim-koyu: #1C1C1C;
+    --gri: #2A2A2A;
+    --gri-acik: #3D3D3D;
+    --yazi-beyaz: #F5F0E8;
+    --yazi-gri: #A89F8C;
+    --beyaz: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--koyu);
+    color: var(--yazi-beyaz);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVİGASYON ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(17,17,17,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--sari);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 70px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--sari);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+
+  .logo-icon svg { width: 22px; height: 22px; fill: var(--koyu); }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .logo-text span:first-child {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--sari);
+    letter-spacing: 2px;
+  }
+
+  .logo-text span:last-child {
+    font-size: 10px;
+    color: var(--yazi-gri);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 8px 16px;
+    text-decoration: none;
+    color: var(--yazi-gri);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 16px; right: 16px;
+    height: 2px;
+    background: var(--sari);
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--beyaz); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--sari);
+    color: var(--koyu) !important;
+    font-weight: 700 !important;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    padding: 10px 24px !important;
+  }
+
+  .nav-cta:hover { background: var(--sari-acik); }
+  .nav-cta::after { display: none !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--yazi-beyaz); transition: all 0.3s; }
+
+  /* ─── HERO ─── */
+  #anasayfa {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 70px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(17,17,17,0.97) 0%, rgba(17,17,17,0.85) 50%, rgba(17,17,17,0.97) 100%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 60px,
+        rgba(212,134,10,0.04) 60px,
+        rgba(212,134,10,0.04) 61px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(212,134,10,0.04) 60px,
+        rgba(212,134,10,0.04) 61px
+      );
+  }
+
+  .hero-accent {
+    position: absolute;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(212,134,10,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-diag {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 45%;
+    background: linear-gradient(135deg, transparent 0%, rgba(212,134,10,0.06) 100%);
+    clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    padding: 0 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212,134,10,0.15);
+    border: 1px solid rgba(212,134,10,0.4);
+    padding: 6px 16px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sari-acik);
+    margin-bottom: 24px;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-baslik {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 110px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .hero-baslik .altin { color: var(--sari); }
+
+  .hero-altyazi {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(18px, 3vw, 32px);
+    font-weight: 300;
+    color: var(--yazi-gri);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .hero-desc {
+    max-width: 520px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .hero-butonlar {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+
+  .btn-birincil {
+    background: var(--sari);
+    color: var(--koyu);
+    padding: 16px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-birincil:hover { background: var(--sari-acik); transform: translateY(-2px); }
+
+  .btn-ikincil {
+    background: transparent;
+    color: var(--yazi-beyaz);
+    padding: 15px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(245,240,232,0.3);
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+  }
+
+  .btn-ikincil:hover { border-color: var(--sari); color: var(--sari); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 72px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(212,134,10,0.2);
+    animation: fadeUp 0.6s ease 0.5s both;
+    flex-wrap: wrap;
+  }
+
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+  .stat-sayi {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    line-height: 1;
+    color: var(--sari);
+  }
+
+  .stat-sayi sup { font-size: 24px; }
+  .stat-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--yazi-gri); }
+
+  /* ─── SCROLL İNDİKATÖRÜ ─── */
+  .scroll-ind {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .scroll-ind span { font-size: 10px; letter-spacing: 3px; color: var(--yazi-gri); text-transform: uppercase; }
+
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--sari), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* ─── SECTION ORTAK ─── */
+  section { padding: 100px 5%; }
+  .section-ust { text-align: center; margin-bottom: 64px; }
+
+  .section-etiket {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--sari);
+    margin-bottom: 16px;
+    position: relative;
+    padding: 0 24px;
+  }
+
+  .section-etiket::before,
+  .section-etiket::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 16px;
+    height: 1px;
+    background: var(--sari);
+  }
+
+  .section-etiket::before { right: 0; }
+  .section-etiket::after { left: 0; }
+
+  .section-baslik {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .section-altbaslik {
+    font-size: 16px;
+    color: var(--yazi-gri);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ─── HAKKIMIZDA ─── */
+  #hakkimizda { background: var(--yarim-koyu); }
+
+  .hakkimizda-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hakkimizda-gorsel {
+    position: relative;
+  }
+
+  .gorsel-kutu {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--gri);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gorsel-ici {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .gorsel-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--yazi-gri);
+  }
+
+  .gorsel-panel:nth-child(1) { background: #1E1E1E; }
+  .gorsel-panel:nth-child(2) { background: #181818; }
+  .gorsel-panel:nth-child(3) { background: #161616; }
+  .gorsel-panel:nth-child(4) { background: rgba(212,134,10,0.15); color: var(--sari); }
+
+  .gorsel-panel svg { width: 40px; height: 40px; fill: currentColor; opacity: 0.6; }
+
+  .gorsel-rozet {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 120px;
+    height: 120px;
+    background: var(--sari);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--koyu);
+  }
+
+  .gorsel-rozet .r-sayi {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .gorsel-rozet .r-yazi { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; text-align: center; line-height: 1.3; }
+
+  .hakkimizda-metin { display: flex; flex-direction: column; gap: 24px; }
+  .hakkimizda-metin .section-etiket { text-align: left; }
+  .hakkimizda-metin .section-etiket::before { display: none; }
+  .hakkimizda-metin .section-etiket::after { left: 0; }
+  .hakkimizda-metin .section-etiket { padding-left: 24px; }
+
+  .hakkimizda-metin .section-baslik { text-align: left; margin-bottom: 8px; }
+
+  .hakkimizda-metin p {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(245,240,232,0.75);
+  }
+
+  .ozellikler-list { display: flex; flex-direction: column; gap: 16px; margin: 8px 0; }
+
+  .ozellik-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+    background: rgba(212,134,10,0.06);
+    border-left: 2px solid var(--sari);
+  }
+
+  .ozellik-ikon {
+    width: 36px;
+    height: 36px;
+    background: rgba(212,134,10,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ozellik-ikon svg { width: 18px; height: 18px; fill: var(--sari); }
+  .ozellik-baslik { font-size: 14px; font-weight: 600; color: var(--yazi-beyaz); margin-bottom: 4px; letter-spacing: 0.5px; }
+  .ozellik-aciklama { font-size: 13px; color: var(--yazi-gri); font-weight: 300; }
+
+  /* ─── HİZMETLER ─── */
+  #hizmetler { background: var(--koyu); }
+
+  .hizmetler-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hizmet-karti {
+    background: var(--yarim-koyu);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+    group: true;
+  }
+
+  .hizmet-karti::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--sari);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .hizmet-karti::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    background: rgba(212,134,10,0.04);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    transition: all 0.3s;
+  }
+
+  .hizmet-karti:hover { background: #222222; transform: translateY(-4px); }
+  .hizmet-karti:hover::before { transform: scaleX(1); }
+  .hizmet-karti:hover::after { width: 120px; height: 120px; background: rgba(212,134,10,0.08); }
+
+  .hizmet-no {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: rgba(212,134,10,0.1);
+    line-height: 1;
+    margin-bottom: 16px;
+    transition: color 0.3s;
+  }
+
+  .hizmet-karti:hover .hizmet-no { color: rgba(212,134,10,0.2); }
+
+  .hizmet-ikon {
+    width: 48px; height: 48px;
+    background: rgba(212,134,10,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    transition: background 0.3s;
+  }
+
+  .hizmet-karti:hover .hizmet-ikon { background: rgba(212,134,10,0.2); }
+  .hizmet-ikon svg { width: 24px; height: 24px; fill: var(--sari); }
+
+  .hizmet-baslik {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    color: var(--yazi-beyaz);
+  }
+
+  .hizmet-aciklama {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--yazi-gri);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .hizmet-liste {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hizmet-liste li {
+    font-size: 13px;
+    color: rgba(245,240,232,0.65);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hizmet-liste li::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--sari);
+    flex-shrink: 0;
+    transform: rotate(45deg);
+  }
+
+  /* ─── ÜRÜNLER / KATEGORİLER ─── */
+  #urunler { background: var(--yarim-koyu); }
+
+  .kategori-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    background: transparent;
+    color: var(--yazi-gri);
+    border: 1px solid rgba(245,240,232,0.1);
+    padding: 10px 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+
+  .tab-btn:hover { border-color: var(--sari); color: var(--sari-acik); }
+  .tab-btn.aktif { background: var(--sari); color: var(--koyu); border-color: var(--sari); font-weight: 700; }
+
+  .urunler-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .urun-karti {
+    background: var(--gri);
+    padding: 28px 24px;
+    transition: all 0.3s;
+    cursor: default;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+  }
+
+  .urun-karti.goster { display: flex; animation: fadeUp 0.4s ease both; }
+  .urun-karti:hover { background: #333; transform: translateY(-3px); }
+
+  .urun-ust {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .urun-ikon-alani {
+    width: 56px; height: 56px;
+    background: rgba(212,134,10,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .urun-ikon-alani svg { width: 28px; height: 28px; fill: var(--sari); }
+
+  .urun-etiket {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: rgba(212,134,10,0.15);
+    color: var(--sari);
+    padding: 4px 10px;
+  }
+
+  .urun-isim {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--yazi-beyaz);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .urun-aciklama {
+    font-size: 13px;
+    color: var(--yazi-gri);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .urun-fiyat-alani {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(245,240,232,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .urun-fiyat { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--sari); }
+  .urun-birim { font-size: 11px; color: var(--yazi-gri); text-transform: uppercase; letter-spacing: 1.5px; }
+
+  /* ─── PROJELER ─── */
+  #projeler { background: var(--koyu); }
+
+  .projeler-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 4px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .proje-karti {
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: transform 0.3s;
+  }
+
+  .proje-karti:hover { transform: scale(1.01); }
+  .proje-karti.buyuk { grid-row: span 2; min-height: 520px; }
+
+  .proje-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    transition: transform 0.4s;
+  }
+
+  .proje-karti:hover .proje-bg { transform: scale(1.05); }
+
+  .proje-bg-1 { background: linear-gradient(135deg, #1A1A1A 0%, #2D2010 50%, #1A1A1A 100%); }
+  .proje-bg-2 { background: linear-gradient(135deg, #0D1A0D 0%, #1A2D1A 100%); }
+  .proje-bg-3 { background: linear-gradient(135deg, #0D0D1A 0%, #1A1A2D 100%); }
+  .proje-bg-4 { background: linear-gradient(135deg, #1A0D0D 0%, #2D1A1A 100%); }
+  .proje-bg-5 { background: linear-gradient(135deg, #1A1209 0%, #2D2010 100%); }
+
+  .proje-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(17,17,17,0.95) 0%, rgba(17,17,17,0.4) 50%, transparent 100%);
+  }
+
+  .proje-icerik {
+    position: relative;
+    padding: 24px;
+  }
+
+  .proje-kategori {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sari);
+    margin-bottom: 6px;
+  }
+
+  .proje-baslik {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--yazi-beyaz);
+    margin-bottom: 4px;
+  }
+
+  .proje-karti.buyuk .proje-baslik { font-size: 28px; }
+  .proje-tarih { font-size: 12px; color: var(--yazi-gri); }
+
+  .proje-detay {
+    margin-top: 10px;
+    font-size: 13px;
+    color: rgba(245,240,232,0.7);
+    font-weight: 300;
+    line-height: 1.6;
+    display: none;
+  }
+
+  .proje-karti.buyuk .proje-detay { display: block; }
+
+  /* ─── NEDEN BİZ ─── */
+  #neden-biz { background: var(--yarim-koyu); }
+
+  .neden-saritmali {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .neden-sol .section-etiket { text-align: left; padding-left: 24px; }
+  .neden-sol .section-etiket::before { display: none; }
+  .neden-sol .section-baslik { text-align: left; font-size: 52px; line-height: 1; }
+
+  .neden-sol p { font-size: 15px; color: var(--yazi-gri); line-height: 1.8; font-weight: 300; margin-top: 16px; }
+
+  .neden-istatistikler {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .neden-stat {
+    background: rgba(212,134,10,0.08);
+    border: 1px solid rgba(212,134,10,0.2);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .neden-stat-sayi {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--sari);
+    line-height: 1;
+  }
+
+  .neden-stat-label { font-size: 12px; color: var(--yazi-gri); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+
+  .neden-ozellikler {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .neden-kart {
+    background: var(--gri);
+    padding: 32px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .neden-kart::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--sari);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s;
+  }
+
+  .neden-kart:hover { background: #303030; }
+  .neden-kart:hover::before { transform: scaleY(1); }
+
+  .neden-kart-ikon {
+    width: 48px; height: 48px;
+    background: rgba(212,134,10,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    transition: background 0.3s;
+  }
+
+  .neden-kart:hover .neden-kart-ikon { background: rgba(212,134,10,0.2); }
+  .neden-kart-ikon svg { width: 24px; height: 24px; fill: var(--sari); }
+
+  .neden-kart-baslik { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .neden-kart-aciklama { font-size: 14px; color: var(--yazi-gri); line-height: 1.7; font-weight: 300; }
+
+  /* ─── REFERANSLAR ─── */
+  #referanslar { background: var(--koyu); overflow: hidden; }
+
+  .referans-logo-serit {
+    display: flex;
+    gap: 0;
+    margin-top: 48px;
+    animation: seritKay 20s linear infinite;
+    width: max-content;
+  }
+
+  .referans-logo-sarici { overflow: hidden; position: relative; max-width: 1200px; margin: 0 auto; }
+
+  .referans-logo-sarici::before,
+  .referans-logo-sarici::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 80px;
+    z-index: 2;
+  }
+
+  .referans-logo-sarici::before { left: 0; background: linear-gradient(to right, var(--koyu), transparent); }
+  .referans-logo-sarici::after { right: 0; background: linear-gradient(to left, var(--koyu), transparent); }
+
+  .referans-logo-item {
+    flex-shrink: 0;
+    width: 180px;
+    height: 72px;
+    border: 1px solid rgba(245,240,232,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 8px;
+    transition: border-color 0.3s;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--yazi-gri);
+    font-weight: 600;
+  }
+
+  .referans-logo-item:hover { border-color: var(--sari); color: var(--sari-acik); }
+
+  .yorumlar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 1200px;
+    margin: 48px auto 0;
+  }
+
+  .yorum-karti {
+    background: var(--yarim-koyu);
+    padding: 32px;
+    position: relative;
+  }
+
+  .yorum-karti::before {
+    content: '"';
+    position: absolute;
+    top: 16px; right: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(212,134,10,0.12);
+    line-height: 1;
+  }
+
+  .yorum-yildizlar { display: flex; gap: 4px; margin-bottom: 16px; }
+  .yorum-yildizlar svg { width: 14px; height: 14px; fill: var(--sari); }
+
+  .yorum-metin {
+    font-size: 14px;
+    color: rgba(245,240,232,0.8);
+    line-height: 1.8;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  .yorum-kisi {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid rgba(245,240,232,0.08);
+    padding-top: 16px;
+  }
+
+  .yorum-avatar {
+    width: 40px; height: 40px;
+    background: rgba(212,134,10,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: var(--sari);
+  }
+
+  .yorum-isim { font-size: 14px; font-weight: 600; color: var(--yazi-beyaz); }
+  .yorum-sirket { font-size: 12px; color: var(--yazi-gri); }
+
+  /* ─── İLETİŞİM ─── */
+  #iletisim { background: var(--yarim-koyu); }
+
+  .iletisim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .iletisim-bilgi { display: flex; flex-direction: column; gap: 24px; }
+
+  .iletisim-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .iletisim-ikon {
+    width: 48px; height: 48px;
+    background: rgba(212,134,10,0.1);
+    border: 1px solid rgba(212,134,10,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .iletisim-item:hover .iletisim-ikon { background: rgba(212,134,10,0.2); border-color: var(--sari); }
+  .iletisim-ikon svg { width: 22px; height: 22px; fill: var(--sari); }
+
+  .iletisim-veri-baslik { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--yazi-gri); margin-bottom: 4px; }
+  .iletisim-veri-deger { font-size: 16px; font-weight: 500; color: var(--yazi-beyaz); line-height: 1.5; }
+
+  .calisma-saatleri {
+    background: rgba(212,134,10,0.06);
+    border: 1px solid rgba(212,134,10,0.15);
+    padding: 24px;
+    margin-top: 8px;
+  }
+
+  .calisma-baslik { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--sari); margin-bottom: 12px; }
+
+  .calisma-satir {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(245,240,232,0.06);
+    color: rgba(245,240,232,0.7);
+  }
+
+  .calisma-satir:last-child { border: none; }
+  .calisma-satir span:last-child { color: var(--sari-acik); font-weight: 500; }
+
+  /* ─── FORM ─── */
+  .iletisim-form { display: flex; flex-direction: column; gap: 16px; }
+
+  .form-satir { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-grup { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--yazi-gri); }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(245,240,232,0.12);
+    color: var(--yazi-beyaz);
+    padding: 14px 16px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    -webkit-appearance: none;
+  }
+
+  .form-select { background-color: #222; cursor: pointer; }
+  .form-select option { background: #222; color: var(--yazi-beyaz); }
+  .form-textarea { resize: vertical; min-height: 120px; clip-path: none; }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--sari); }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(168,159,140,0.5); }
+
+  .form-submit {
+    background: var(--sari);
+    color: var(--koyu);
+    border: none;
+    padding: 16px 40px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+    align-self: flex-start;
+  }
+
+  .form-submit:hover { background: var(--sari-acik); transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0A0A0A;
+    padding: 64px 5% 0;
+    border-top: 1px solid rgba(212,134,10,0.3);
+  }
+
+  .footer-ust {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-logo { margin-bottom: 20px; }
+
+  .footer-hakkinda {
+    font-size: 14px;
+    color: var(--yazi-gri);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+
+  .sosyal-linkler { display: flex; gap: 8px; }
+
+  .sosyal-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(245,240,232,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--yazi-gri);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  .sosyal-link:hover { border-color: var(--sari); color: var(--sari); }
+
+  .footer-baslik {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sari);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(212,134,10,0.2);
+  }
+
+  .footer-linkler { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-linkler a {
+    color: var(--yazi-gri);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 300;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-linkler a::before { content: '›'; color: var(--sari); font-size: 16px; }
+  .footer-linkler a:hover { color: var(--yazi-beyaz); padding-left: 4px; }
+
+  .footer-alt {
+    border-top: 1px solid rgba(245,240,232,0.06);
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(168,159,140,0.6);
+    letter-spacing: 1px;
+  }
+
+  /* ─── ANİMASYONLAR ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes seritKay {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── MOBİL ─── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--yarim-koyu); flex-direction: column; padding: 24px; border-top: 1px solid rgba(212,134,10,0.3); gap: 0; }
+    .nav-links.acik { display: flex; }
+    .nav-links li { width: 100%; }
+    .nav-links a { padding: 14px 0; width: 100%; border-bottom: 1px solid rgba(245,240,232,0.05); }
+    .hamburger { display: flex; }
+    .hakkimizda-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hizmetler-grid { grid-template-columns: 1fr; }
+    .urunler-grid { grid-template-columns: repeat(2, 1fr); }
+    .projeler-grid { grid-template-columns: 1fr; }
+    .proje-karti.buyuk { grid-row: span 1; }
+    .iletisim-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-ust { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .neden-saritmali { grid-template-columns: 1fr; gap: 40px; }
+    .neden-ozellikler { grid-template-columns: 1fr; }
+    .yorumlar-grid { grid-template-columns: 1fr; }
+    .form-satir { grid-template-columns: 1fr; }
+    .hero-stats { gap: 32px; }
+    section { padding: 64px 5%; }
+  }
+
+  @media (max-width: 480px) {
+    .urunler-grid { grid-template-columns: 1fr; }
+    .footer-ust { grid-template-columns: 1fr; }
+    .neden-istatistikler { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVİGASYON -->
+<nav id="nav">
+  <a href="#anasayfa" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <div class="logo-text">
+      <span>Yegen İnşaat</span>
+      <span>Yapı &amp; Malzeme</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#anasayfa">Anasayfa</a></li>
+    <li><a href="#hakkimizda">Hakkımızda</a></li>
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#urunler">Ürünler</a></li>
+    <li><a href="#projeler">Projeler</a></li>
+    <li><a href="#referanslar">Referanslar</a></li>
+    <li><a href="#iletisim" class="nav-cta">İletişim</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO / ANASAYFA -->
+<section id="anasayfa">
+  <div class="hero-bg"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-diag"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Güvenilir · Kaliteli · Profesyonel
+    </div>
+    <h1 class="hero-baslik">YEGEN<br><span class="altin">İNŞAAT</span></h1>
+    <p class="hero-altyazi">Yapı &amp; Malzeme Uzmanları</p>
+    <p class="hero-desc">Kaliteli yapı malzemeleri ve uzman inşaat hizmetleriyle hayalinizdeki projeleri gerçeğe dönüştürüyoruz. 15 yılı aşkın deneyimle yanınızdayız.</p>
+    <div class="hero-butonlar">
+      <a href="#hizmetler" class="btn-birincil">Hizmetlerimiz</a>
+      <a href="#iletisim" class="btn-ikincil">Teklif Al</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-sayi">15<sup>+</sup></div>
+        <div class="stat-label">Yıl Deneyim</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-sayi">850<sup>+</sup></div>
+        <div class="stat-label">Tamamlanan Proje</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-sayi">500<sup>+</sup></div>
+        <div class="stat-label">Mutlu Müşteri</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-sayi">200<sup>+</sup></div>
+        <div class="stat-label">Ürün Çeşidi</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <span>Keşfet</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- HAKKIMIZDA -->
+<section id="hakkimizda">
+  <div class="hakkimizda-grid">
+    <div class="hakkimizda-gorsel">
+      <div class="gorsel-kutu">
+        <div class="gorsel-ici">
+          <div class="gorsel-panel">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Konut
+          </div>
+          <div class="gorsel-panel">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            Ticari
+          </div>
+          <div class="gorsel-panel">
+            <svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
+            Altyapı
+          </div>
+          <div class="gorsel-panel">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Kalite
+          </div>
+        </div>
+      </div>
+      <div class="gorsel-rozet">
+        <div class="r-sayi">15+</div>
+        <div class="r-yazi">Yıl Deneyim</div>
+      </div>
+    </div>
+    <div class="hakkimizda-metin">
+      <div>
+        <div class="section-etiket">Hakkımızda</div>
+        <h2 class="section-baslik">SEKTÖRÜN GÜVENİLİR ADRESİ</h2>
+      </div>
+      <p>Yegen İnşaat olarak 2009'dan bu yana İskenderun ve çevre ilçelerde inşaat sektörüne hizmet vermekteyiz. Hem bireysel hem de kurumsal müşterilerimize kaliteli yapı malzemeleri tedariki ve profesyonel inşaat hizmeti sunuyoruz.</p>
+      <p>Deneyimli ekibimiz ve geniş ürün yelpazemizle, küçük tadilat projelerinden büyük konut komplekslerine kadar her ölçekte işi titizlikle yürütüyoruz.</p>
+      <div class="ozellikler-list">
+        <div class="ozellik-item">
+          <div class="ozellik-ikon">
+            <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <div class="ozellik-baslik">TSE Sertifikalı Ürünler</div>
+            <div class="ozellik-aciklama">Tüm ürünlerimiz Türk Standartları Enstitüsü onaylı ve kalite belgeli.</div>
+          </div>
+        </div>
+        <div class="ozellik-item">
+          <div class="ozellik-ikon">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div>
+            <div class="ozellik-baslik">Hızlı Teslimat</div>
+            <div class="ozellik-aciklama">Siparişlerinizi en kısa sürede şantiyenize veya adresinize teslim ediyoruz.</div>
+          </div>
+        </div>
+        <div class="ozellik-item">
+          <div class="ozellik-ikon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="ozellik-baslik">Uzman Teknik Ekip</div>
+            <div class="ozellik-aciklama">Alanında uzman mühendis ve teknikerlerden oluşan profesyonel ekibimiz.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HİZMETLER -->
+<section id="hizmetler">
+  <div class="section-ust">
+    <div class="section-etiket">Hizmetlerimiz</div>
+    <h2 class="section-baslik">NE YAPIYORUZ?</h2>
+    <p class="section-altbaslik">Konut inşaatından endüstriyel projelere kadar geniş hizmet yelpazesiyle yanınızdayız.</p>
+  </div>
+  <div class="hizmetler-grid">
+
+    <div class="hizmet-karti">
+      <div class="hizmet-no">01</div>
+      <div class="hizmet-ikon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="hizmet-baslik">Konut İnşaatı</div>
+      <p class="hizmet-aciklama">Müstakil ev, apart daire ve site projelerinde anahtar teslim inşaat hizmeti.</p>
+      <ul class="hizmet-liste">
+        <li>Villa &amp; müstakil konut</li>
+        <li>Apartman inşaatı</li>
+        <li>Bağımsız bölüm</li>
+        <li>Kat karşılığı anlaşmalar</li>
+      </ul>
+    </div>
+
+    <div class="hizmet-karti">
+      <div class="hizmet-no">02</div>
+      <div class="hizmet-ikon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      </div>
+      <div class="hizmet-baslik">Ticari Yapılar</div>
+      <p class="hizmet-aciklama">Ofis, mağaza, fabrika ve depo projelerinde eksiksiz yapım hizmeti.</p>
+      <ul class="hizmet-liste">
+        <li>İş merkezi &amp; plaza</li>
+        <li>Fabrika &amp; depo</li>
+        <li>Alışveriş merkezi</li>
+        <li>Otel &amp; konaklama</li>
+      </ul>
+    </div>
+
+    <div class="hizmet-karti">
+      <div class="hizmet-no">03</div>
+      <div class="hizmet-ikon">
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <div class="hizmet-baslik">Tadilat &amp; Restorasyon</div>
+      <p class="hizmet-aciklama">Mevcut yapıların yenilenmesi, güçlendirilmesi ve restore edilmesi.</p>
+      <ul class="hizmet-liste">
+        <li>İç mekan tadilat</li>
+        <li>Cephe yenileme</li>
+        <li>Tarihi yapı restorasyonu</li>
+        <li>Çatı &amp; termal güçlendirme</li>
+      </ul>
+    </div>
+
+    <div class="hizmet-karti">
+      <div class="hizmet-no">04</div>
+      <div class="hizmet-ikon">
+        <svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+      </div>
+      <div class="hizmet-baslik">Malzeme Tedariki</div>
+      <p class="hizmet-aciklama">Geniş stok yelpazemizden toptan ve perakende yapı malzemesi satışı.</p>
+      <ul class="hizmet-liste">
+        <li>Çimento &amp; bağlayıcı</li>
+        <li>Demir &amp; çelik</li>
+        <li>Seramik &amp; döşeme</li>
+        <li>İzolasyon malzemeleri</li>
+      </ul>
+    </div>
+
+    <div class="hizmet-karti">
+      <div class="hizmet-no">05</div>
+      <div class="hizmet-ikon">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <div class="hizmet-baslik">Proje &amp; Müşavirlik</div>
+      <p class="hizmet-aciklama">Mühendislik danışmanlığı, statik hesap ve yapı denetim hizmetleri.</p>
+      <ul class="hizmet-liste">
+        <li>Mimari proje</li>
+        <li>Statik hesaplama</li>
+        <li>Keşif &amp; metraj</li>
+        <li>Yapı denetimi</li>
+      </ul>
+    </div>
+
+    <div class="hizmet-karti">
+      <div class="hizmet-no">06</div>
+      <div class="hizmet-ikon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+      </div>
+      <div class="hizmet-baslik">Altyapı Projeleri</div>
+      <p class="hizmet-aciklama">Yol, köprü, kanal ve kamu altyapı yapım müteahhitlik hizmetleri.</p>
+      <ul class="hizmet-liste">
+        <li>Yol &amp; kaldırım yapımı</li>
+        <li>Su &amp; kanalizasyon</li>
+        <li>Peyzaj &amp; çevre düzeni</li>
+        <li>İstinat duvarı</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ÜRÜNLER -->
+<section id="urunler">
+  <div class="section-ust">
+    <div class="section-etiket">Ürün Kataloğu</div>
+    <h2 class="section-baslik">YAPI MALZEMELERİ</h2>
+    <p class="section-altbaslik">200'den fazla ürün çeşidiyle projenize özel çözümler sunuyoruz.</p>
+  </div>
+  <div class="kategori-tabs">
+    <button class="tab-btn aktif" onclick="filtrele('hepsi', this)">Tümü</button>
+    <button class="tab-btn" onclick="filtrele('yapi', this)">Yapı &amp; Beton</button>
+    <button class="tab-btn" onclick="filtrele('celik', this)">Çelik &amp; Demir</button>
+    <button class="tab-btn" onclick="filtrele('zemin', this)">Zemin &amp; Döşeme</button>
+    <button class="tab-btn" onclick="filtrele('izolasyon', this)">İzolasyon</button>
+    <button class="tab-btn" onclick="filtrele('boya', this)">Boya &amp; Kaplama</button>
+  </div>
+  <div class="urunler-grid" id="urunlerGrid">
+
+    <div class="urun-karti goster" data-kategori="yapi">
+      <div class="urun-ust">
+        <div class="urun-ikon-alani">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+        </div>
+        <div class="urun-etiket">Yapı</div>
+      </div>
+      <div class="urun-isim">Portland Çimento</div>
+      <div class="urun-aciklama">CEM I 42.5R TSE Belgeli. Yüksek dayanımlı beton üretimi için ideal.</div>
+      <div class="urun-fiyat-alani">
+        <div>
+          <div class="urun-fiyat">₺185</div>
+          <div class="urun-birim">/ 50 kg çuval</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="urun-karti goster" data-kategori="yapi">
+      <div class="urun-ust">
+        <div class="urun-ikon-alani">
+          <svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+        </div>
+        <div class="urun-etiket">Yapı</div>
+      </div>
+      <div class="urun-isim">Gaz Beton Blok</div>
+      <div class="urun-aciklama">Hafif yapı blokları. Isı ve ses yalıtımı özelliğiyle bölme duvar çözümü.</div>
+      <div class="urun-fiyat-alani">
+        <div>
+          <div class="urun-fiyat">₺42</div>
+          <div class="urun-birim">/ adet</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="urun-karti goster" data-kategori="celik">
+      <div class="urun-ust">
+        <div class="urun-ikon-alani">
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+        <div class="urun-etiket">Çelik</div>
+      </div>
+      <div class="urun-isim">Nervürlü İnşaat Demiri</div>
+      <div class="urun-aciklama">S420 kalite. Ø8–Ø32 çap aralığında. Betonarme yapılar için betonarme çubuk.</div>
+      <div class="urun-fiyat-alani">
+        <div>
+          <div class="urun-fiyat">₺24,50</div>
+          <div class="urun-birim">/ kg</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="urun-karti goster" data-kategori="celik">
+      <div class="urun-ust">
+        <div class="urun-ikon-alani">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="urun-etiket">Çelik</div>
+      </div>
+      <div class="urun-isim">HEB Profil Çelik</div>
+      <div class="urun-aciklama">Yapısal çelik profiller. Çatı konstrüksiyonu ve çelik yapılar için.</div>
+      <div class="urun-fiyat-alani">
+        <div>
+          <div class="urun-fiyat">₺28,00</div>
+          <div class="urun-birim">/ kg</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="urun-karti goster" data-kategori="zemin">
+      <div class="urun-ust">
+        <div class="urun-ikon-alani">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <div class="urun-etiket">Zemin</div>
+      </div>
+      <div class="urun-isim">Granit Seramik</div>
+      <div class="urun-aciklama">60x60 cm parlak yüzey. Düşük su emme oranı ile iç ve dış mekanda kullanım.</div>
+      <div class="urun-fiyat-alani">
+        <div>
+          <div class="urun-fiyat">₺320</div>
+          <div class="urun-birim">/ m²</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="urun-karti goster" data-kategori="zemin">
+      <div class="urun-ust">
+        <div class="urun-ikon-alani">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div class="urun-etiket">Zemin</div>
+      </div>
+      <div class="urun-isim">Laminat Parke</div>
+      <div class="urun-aciklama">AC4 aşınma sınıfı. 8mm kalınlık. Yüksek trafik alanlar için uygun.</div>
+      <div class="urun-fiyat-alani">
+        <div>
+          <div class="urun-fiyat">₺195</div>
+          <div class="urun-birim">/ m²</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="urun-karti goster" data-kategori="izolasyon">
+      <div class="urun-ust">
+        <div class="urun-ikon-alani">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="urun-etiket">İzolasyon</div>
+      </div>
+      <div class="urun-isim">XPS Isı Yalıtım Levhası</div>
+      <div class="urun-aciklama">50mm kalınlık. Lambda değeri 0,033 W/mK. Dış cephe ve zemin uygulamaları.</div>
+      <div class="urun-fiyat-alani">
+        <div>
+          <div class="urun-fiyat">₺148</div>
+          <div class="urun-birim">/ m²</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="urun-karti goster" data-kategori="izolasyon">
+      <div class="urun-ust">
+        <div class="urun-ikon-alani">
+          <svg viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+        </div>
+        <div class="urun-etiket">İzolasyon</div>
+      </div>
+      <div class="urun-isim">Su Yalıtım Membranı</div>
+      <div class="urun-aciklama">4mm polimer bitüm. Temel ve çatı su yalıtımı uygulamalarında kullanım.</div>
+      <div class="urun-fiyat-alani">
+        <div>
+          <div class="urun-fiyat">₺85</div>
+          <div class="urun-birim">/ m²</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="urun-karti goster" data-kategori="boya">
+      <div class="urun-ust">
+        <div class="urun-ikon-alani">
+          <svg viewBox="0 0 24 24"><path d="M19 11H7.83l4.88-4.88c.39-.39.39-1.03 0-1.42-.39-.39-1.02-.39-1.41 0l-6.59 6.59c-.39.39-.39 1.02 0 1.41l6.59 6.59c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41L7.83 13H19c.55 0 1-.45 1-1s-.45-1-1-1z"/></svg>
+        </div>
+        <div class="urun-etiket">Boya</div>
+      </div>
+      <div class="urun-isim">Dış Cephe Boyası</div>
+      <div class="urun-aciklama">Akrilik bazlı su itici. UV dayanımlı. 10 yıl renk ve doku garantisi.</div>
+      <div class="urun-fiyat-alani">
+        <div>
+          <div class="urun-fiyat">₺420</div>
+          <div class="urun-birim">/ 15 lt</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="urun-karti goster" data-kategori="boya">
+      <div class="urun-ust">
+        <div class="urun-ikon-alani">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="urun-etiket">Boya</div>
+      </div>
+      <div class="urun-isim">İpek Mat İç Boya</div>
+      <div class="urun-aciklama">Mat ipeği doku. Nefes alabilen formülü ile sağlıklı iç mekanlar için.</div>
+      <div class="urun-fiyat-alani">
+        <div>
+          <div class="urun-fiyat">₺280</div>
+          <div class="urun-birim">/ 15 lt</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="urun-karti goster" data-kategori="yapi">
+      <div class="urun-ust">
+        <div class="urun-ikon-alani">
+          <svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg>
+        </div>
+        <div class="urun-etiket">Yapı</div>
+      </div>
+      <div class="urun-isim">Briket &amp; Tuğla</div>
+      <div class="urun-aciklama">Delikli ve dolgu tuğla. Farklı ölçü seçenekleri ile her proje için çözüm.</div>
+      <div class="urun-fiyat-alani">
+        <div>
+          <div class="urun-fiyat">₺8,50</div>
+          <div class="urun-birim">/ adet</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="urun-karti goster" data-kategori="celik">
+      <div class="urun-ust">
+        <div class="urun-ikon-alani">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="urun-etiket">Çelik</div>
+      </div>
+      <div class="urun-isim">Çelik Kelepçe &amp; Bağlantı</div>
+      <div class="urun-aciklama">Galvanizli çelik bağlantı elemanları. Boru ve profil sistemleri için.</div>
+      <div class="urun-fiyat-alani">
+        <div>
+          <div class="urun-fiyat">₺12,00</div>
+          <div class="urun-birim">/ adet</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJELER -->
+<section id="projeler">
+  <div class="section-ust">
+    <div class="section-etiket">Referans Projeler</div>
+    <h2 class="section-baslik">TAMAMLANAN PROJELER</h2>
+    <p class="section-altbaslik">15 yılda 850+ projede edindiğimiz deneyim ve uzmanlık.</p>
+  </div>
+  <div class="projeler-grid">
+
+    <div class="proje-karti buyuk">
+      <div class="proje-bg proje-bg-1">🏗️</div>
+      <div class="proje-overlay"></div>
+      <div class="proje-icerik">
+        <div class="proje-kategori">Konut Projesi</div>
+        <div class="proje-baslik">Yegen Residence – 48 Daire</div>
+        <div class="proje-tarih">İskenderun · 2023</div>
+        <div class="proje-detay">9 katlı modern konut yapısı. 48 bağımsız daire, kapalı otopark, sosyal tesis. Anahtar teslim inşaat ve malzeme tedariki.</div>
+      </div>
+    </div>
+
+    <div class="proje-karti">
+      <div class="proje-bg proje-bg-2">🏭</div>
+      <div class="proje-overlay"></div>
+      <div class="proje-icerik">
+        <div class="proje-kategori">Sanayi</div>
+        <div class="proje-baslik">Lojistik Depo</div>
+        <div class="proje-tarih">Dörtyol · 2022</div>
+      </div>
+    </div>
+
+    <div class="proje-karti">
+      <div class="proje-bg proje-bg-3">🏢</div>
+      <div class="proje-overlay"></div>
+      <div class="proje-icerik">
+        <div class="proje-kategori">Ticari</div>
+        <div class="proje-baslik">Ofis Kompleksi</div>
+        <div class="proje-tarih">Hatay · 2023</div>
+      </div>
+    </div>
+
+    <div class="proje-karti">
+      <div class="proje-bg proje-bg-4">🌉</div>
+      <div class="proje-overlay"></div>
+      <div class="proje-icerik">
+        <div class="proje-kategori">Altyapı</div>
+        <div class="proje-baslik">Yol Yapım Projesi</div>
+        <div class="proje-tarih">İskenderun · 2021</div>
+      </div>
+    </div>
+
+    <div class="proje-karti">
+      <div class="proje-bg proje-bg-5">🏪</div>
+      <div class="proje-overlay"></div>
+      <div class="proje-icerik">
+        <div class="proje-kategori">Ticaret</div>
+        <div class="proje-baslik">Alışveriş Merkezi</div>
+        <div class="proje-tarih">Antakya · 2022</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- NEDEN BİZ -->
+<section id="neden-biz">
+  <div class="neden-saritmali">
+    <div class="neden-sol">
+      <div class="section-etiket">Neden Yegen?</div>
+      <h2 class="section-baslik">FARK YARATAN DEĞERLER</h2>
+      <p>Müşterilerimize her zaman kalite, güven ve şeffaflık ilkeleriyle hizmet sunuyoruz.</p>
+      <div class="neden-istatistikler">
+        <div class="neden-stat">
+          <div class="neden-stat-sayi">%98</div>
+          <div class="neden-stat-label">Müşteri Memnuniyeti</div>
+        </div>
+        <div class="neden-stat">
+          <div class="neden-stat-sayi">850+</div>
+          <div class="neden-stat-label">Proje</div>
+        </div>
+        <div class="neden-stat">
+          <div class="neden-stat-sayi">15+</div>
+          <div class="neden-stat-label">Yıl</div>
+        </div>
+        <div class="neden-stat">
+          <div class="neden-stat-sayi">50+</div>
+          <div class="neden-stat-label">Uzman Ekip</div>
+        </div>
+      </div>
+    </div>
+    <div class="neden-ozellikler">
+      <div class="neden-kart">
+        <div class="neden-kart-ikon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="neden-kart-baslik">Kalite Güvencesi</div>
+        <div class="neden-kart-aciklama">ISO 9001 kalite yönetim sistemine sahip, TSE onaylı ürünlerle güvenilir teslimat.</div>
+      </div>
+      <div class="neden-kart">
+        <div class="neden-kart-ikon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="neden-kart-baslik">Zamanında Teslimat</div>
+        <div class="neden-kart-aciklama">Projelerde sözleşme süresine uyum oranımız %95'in üzerinde. Taahhütlerimizi tutuyoruz.</div>
+      </div>
+      <div class="neden-kart">
+        <div class="neden-kart-ikon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="neden-kart-baslik">Uzman Kadro</div>
+        <div class="neden-kart-aciklama">Mühendis ve tekniker kadromuzla her projede profesyonel destek sağlıyoruz.</div>
+      </div>
+      <div class="neden-kart">
+        <div class="neden-kart-ikon">
+          <svg viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm-1-5h2v2h-2v-2zm0-8h2v6h-2V7z"/></svg>
+        </div>
+        <div class="neden-kart-baslik">Şeffaf Fiyatlama</div>
+        <div class="neden-kart-aciklama">Gizli maliyet yoktur. Detaylı keşif ve metraj raporlarıyla açık fiyatlandırma.</div>
+      </div>
+      <div class="neden-kart">
+        <div class="neden-kart-ikon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.99-.99a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="neden-kart-baslik">7/24 Teknik Destek</div>
+        <div class="neden-kart-aciklama">Proje süresince ve sonrasında teknik danışmanlık ve acil müdahale hizmetimiz.</div>
+      </div>
+      <div class="neden-kart">
+        <div class="neden-kart-ikon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="neden-kart-baslik">Yerel Uzmanlık</div>
+        <div class="neden-kart-aciklama">Hatay bölgesinin zemin yapısı ve iklimini bilen yerel ekibimizle en uygun çözümler.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERANSLAR -->
+<section id="referanslar">
+  <div class="section-ust">
+    <div class="section-etiket">Referanslar</div>
+    <h2 class="section-baslik">GÜVENEN MARKALAR</h2>
+    <p class="section-altbaslik">Kamu kurumlarından özel sektör devlerine uzanan geniş referans portföyümüz.</p>
+  </div>
+  <div class="referans-logo-sarici">
+    <div class="referans-logo-serit" id="logoSerit">
+      <div class="referans-logo-item">TOKİ</div>
+      <div class="referans-logo-item">İSKİ</div>
+      <div class="referans-logo-item">HATAY BELEDİYESİ</div>
+      <div class="referans-logo-item">ÇEVRE BAKANLIĞI</div>
+      <div class="referans-logo-item">ÖZDEMİR İNŞAAT</div>
+      <div class="referans-logo-item">ALT YAPI A.Ş.</div>
+      <div class="referans-logo-item">YAPI KREDİ</div>
+      <div class="referans-logo-item">İSKENDERUN MİLYON</div>
+      <div class="referans-logo-item">TOKİ</div>
+      <div class="referans-logo-item">İSKİ</div>
+      <div class="referans-logo-item">HATAY BELEDİYESİ</div>
+      <div class="referans-logo-item">ÇEVRE BAKANLIĞI</div>
+      <div class="referans-logo-item">ÖZDEMİR İNŞAAT</div>
+      <div class="referans-logo-item">ALT YAPI A.Ş.</div>
+      <div class="referans-logo-item">YAPI KREDİ</div>
+      <div class="referans-logo-item">İSKENDERUN MİLYON</div>
+    </div>
+  </div>
+  <div class="yorumlar-grid">
+    <div class="yorum-karti">
+      <div class="yorum-yildizlar">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="yorum-metin">Yegen İnşaat ile çalışmak gerçekten mükemmeldi. Projemizi zamanında ve bütçe dahilinde teslim ettiler. Malzeme kalitesi beklentilerimizin çok üzerindeydi.</p>
+      <div class="yorum-kisi">
+        <div class="yorum-avatar">AK</div>
+        <div>
+          <div class="yorum-isim">Ahmet Kaya</div>
+          <div class="yorum-sirket">Kaya Holding, Genel Müdür</div>
+        </div>
+      </div>
+    </div>
+    <div class="yorum-karti">
+      <div class="yorum-yildizlar">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="yorum-metin">Depo inşaatımız için Yegen İnşaat'ı tercih ettik. Hem malzeme tedariki hem de yapım işini tek elden yönetmeleri büyük kolaylık sağladı. Kesinlikle tavsiye ederim.</p>
+      <div class="yorum-kisi">
+        <div class="yorum-avatar">FY</div>
+        <div>
+          <div class="yorum-isim">Fatma Yılmaz</div>
+          <div class="yorum-sirket">Yılmaz Lojistik, Kurucu</div>
+        </div>
+      </div>
+    </div>
+    <div class="yorum-karti">
+      <div class="yorum-yildizlar">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="yorum-metin">Tadilat projemizde hem hız hem kalite açısından çok memnun kaldık. Ekip son derece profesyonel ve nazik davrandı. Fiyat-performans dengesi mükemmeldi.</p>
+      <div class="yorum-kisi">
+        <div class="yorum-avatar">MÖ</div>
+        <div>
+          <div class="yorum-isim">Mehmet Öztürk</div>
+          <div class="yorum-sirket">Bireysel Müşteri, İskenderun</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section id="iletisim">
+  <div class="section-ust">
+    <div class="section-etiket">İletişim</div>
+    <h2 class="section-baslik">BİZİMLE İLETİŞİME GEÇİN</h2>
+    <p class="section-altbaslik">Projeniz için ücretsiz keşif ve teklif almak üzere hemen ulaşın.</p>
+  </div>
+  <div class="iletisim-grid">
+    <div class="iletisim-bilgi">
+      <div class="iletisim-item">
+        <div class="iletisim-ikon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="iletisim-veri-baslik">Adres</div>
+          <div class="iletisim-veri-deger">Şehit Pamir Cad. No:42<br>İskenderun / Hatay</div>
+        </div>
+      </div>
+      <div class="iletisim-item">
+        <div class="iletisim-ikon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.99-.99a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="iletisim-veri-baslik">Telefon</div>
+          <div class="iletisim-veri-deger">0326 123 45 67<br>0532 987 65 43</div>
+        </div>
+      </div>
+      <div class="iletisim-item">
+        <div class="iletisim-ikon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="iletisim-veri-baslik">E-Posta</div>
+          <div class="iletisim-veri-deger">info@yegeninsaat.com.tr</div>
+        </div>
+      </div>
+      <div class="calisma-saatleri">
+        <div class="calisma-baslik">Çalışma Saatleri</div>
+        <div class="calisma-satir"><span>Pazartesi – Cuma</span><span>08:00 – 18:00</span></div>
+        <div class="calisma-satir"><span>Cumartesi</span><span>09:00 – 14:00</span></div>
+        <div class="calisma-satir"><span>Pazar</span><span>Kapalı</span></div>
+      </div>
+    </div>
+    <div class="iletisim-form">
+      <div class="form-satir">
+        <div class="form-grup">
+          <label class="form-label">Ad Soyad</label>
+          <input type="text" class="form-input" placeholder="Adınız Soyadınız">
+        </div>
+        <div class="form-grup">
+          <label class="form-label">Telefon</label>
+          <input type="tel" class="form-input" placeholder="05XX XXX XX XX">
+        </div>
+      </div>
+      <div class="form-grup">
+        <label class="form-label">E-Posta</label>
+        <input type="email" class="form-input" placeholder="email@ornek.com">
+      </div>
+      <div class="form-grup">
+        <label class="form-label">Hizmet Türü</label>
+        <select class="form-select">
+          <option value="">Seçiniz...</option>
+          <option>Konut İnşaatı</option>
+          <option>Ticari Yapı</option>
+          <option>Tadilat &amp; Restorasyon</option>
+          <option>Malzeme Tedariki</option>
+          <option>Proje &amp; Müşavirlik</option>
+          <option>Diğer</option>
+        </select>
+      </div>
+      <div class="form-grup">
+        <label class="form-label">Mesajınız</label>
+        <textarea class="form-textarea" placeholder="Projeniz hakkında kısa bilgi veriniz..."></textarea>
+      </div>
+      <button class="form-submit" onclick="formGonder(this)">Teklif İste →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-ust">
+    <div>
+      <a href="#anasayfa" class="logo footer-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="logo-text">
+          <span>Yegen İnşaat</span>
+          <span>Yapı &amp; Malzeme</span>
+        </div>
+      </a>
+      <p class="footer-hakkinda">2009'dan bu yana İskenderun ve çevresinde güvenilir inşaat ve yapı malzemeleri hizmetleri sunuyoruz.</p>
+      <div class="sosyal-linkler">
+        <a href="#" class="sosyal-link">FB</a>
+        <a href="#" class="sosyal-link">IG</a>
+        <a href="#" class="sosyal-link">LN</a>
+        <a href="#" class="sosyal-link">YT</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-baslik">Hızlı Erişim</div>
+      <ul class="footer-linkler">
+        <li><a href="#anasayfa">Anasayfa</a></li>
+        <li><a href="#hakkimizda">Hakkımızda</a></li>
+        <li><a href="#hizmetler">Hizmetlerimiz</a></li>
+        <li><a href="#urunler">Ürün Kataloğu</a></li>
+        <li><a href="#projeler">Projelerimiz</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-baslik">Hizmetler</div>
+      <ul class="footer-linkler">
+        <li><a href="#hizmetler">Konut İnşaatı</a></li>
+        <li><a href="#hizmetler">Ticari Yapılar</a></li>
+        <li><a href="#hizmetler">Tadilat &amp; Restorasyon</a></li>
+        <li><a href="#hizmetler">Malzeme Tedariki</a></li>
+        <li><a href="#hizmetler">Proje Müşavirliği</a></li>
+        <li><a href="#hizmetler">Altyapı Projeleri</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-baslik">Ürün Kategorileri</div>
+      <ul class="footer-linkler">
+        <li><a href="#urunler">Yapı &amp; Beton</a></li>
+        <li><a href="#urunler">Çelik &amp; Demir</a></li>
+        <li><a href="#urunler">Zemin &amp; Döşeme</a></li>
+        <li><a href="#urunler">İzolasyon</a></li>
+        <li><a href="#urunler">Boya &amp; Kaplama</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-alt">
+    <span>© 2024 Yegen İnşaat ve Yapı Malzemeleri Ltd. Şti. Tüm hakları saklıdır.</span>
+    <span>İskenderun, Hatay</span>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const links = document.getElementById('navLinks');
+    links.classList.toggle('acik');
+  }
+
+  document.querySelectorAll('.nav-links a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      document.getElementById('navLinks').classList.remove('acik');
+    });
+  });
+
+  function filtrele(kategori, btn) {
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('aktif'); });
+    btn.classList.add('aktif');
+    document.querySelectorAll('.urun-karti').forEach(function(kart) {
+      kart.classList.remove('goster');
+      if (kategori === 'hepsi' || kart.dataset.kategori === kategori) {
+        setTimeout(function() { kart.classList.add('goster'); }, 10);
+      }
+    });
+  }
+
+  function formGonder(btn) {
+    btn.textContent = '✓ Mesajınız İletildi!';
+    btn.style.background = '#2A6A2A';
+    btn.style.color = '#90EE90';
+    setTimeout(function() {
+      btn.textContent = 'Teklif İste →';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 3000);
+  }
+
+  window.addEventListener('scroll', function() {
+    var nav = document.getElementById('nav');
+    if (window.scrollY > 50) {
+      nav.style.boxShadow = '0 4px 24px rgba(0,0,0,0.5)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeUp 0.6s ease both';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.hizmet-karti, .neden-kart, .yorum-karti, .proje-karti').forEach(function(el) {
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
